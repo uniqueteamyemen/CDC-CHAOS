@@ -1,7 +1,7 @@
 # CDC-CHAOS — Stage 3: Unambiguous Activities, Objectives & Gates
 
 ## ACT-01 (Stage 1) — إكمال الفكرة المتكاملة وحسم حدودها المفهومية
-- **Execution Status**: `مكتمل (completed)` | **Gate Status**: `locked` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
+- **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **Completion (%)**: `100%` | **Gate Status**: `locked` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: المؤسس + مجلس التأسيس (الجلسات 1–3) | **Executed At**: `2026-11-29T13:25:00Z`
 - **Charter Reference**: `IDEA-02` — المرحلة 1 — إسقاط "الهمسات الضعيفة" واعتماد مساري الاقتران المنضبط
 - **Inputs**: الرؤية التأسيسية + مخرجات الجلسات 1–3 + نقد الهمسات والزمن من فوق.
@@ -16,7 +16,7 @@
 ---
 
 ## ACT-02 (Stage 2) — كتابة واعتماد الأدبيات التأسيسية الكاملة (AGENTS.md و CHARTER.md)
-- **Execution Status**: `مكتمل (completed)` | **Gate Status**: `locked` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
+- **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **Completion (%)**: `100%` | **Gate Status**: `locked` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: المؤسس + مجلس التأسيس (الجلسات 1–7) | **Executed At**: `2026-11-30T09:06:00Z`
 - **Charter Reference**: `ART-01` — المرحلة 2 — ميثاق النزاهة ومنع الاختلاق (AGENTS.md Core Law)
 - **Inputs**: وثيقة الفكرة المعتمدة من ACT-01 + قواعد As-Of السبعة + الحتمية الثلاثية + ميثاق منع الاختلاق.
@@ -31,7 +31,7 @@
 ---
 
 ## ACT-03A (Stage 3) — تحديد عقد السجل الزمني السباعي ورفض البيانات المقدّرة (As-Of & Provenance Gate)
-- **Execution Status**: `مكتمل (completed)` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
+- **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **Completion (%)**: `100%` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس | **Executed At**: `2026-11-30T10:35:00Z`
 - **Charter Reference**: `ART-02` — المرحلة 2 — الانضباط الزمني الصارم بالطوابع السبعة (As-Of Discipline)
 - **Inputs**: البند ART-01 (منع الاختلاق/الاستكمال التقديري) + البند ART-02 (الطوابع السبعة).
@@ -47,7 +47,7 @@
 ---
 
 ## ACT-03E (Stage 3) — مواصفة قياس الهشاشة البنيوية وتآكل الاحتياطيات وجاهزية التحول (IDEA-01 Operational Gate)
-- **Execution Status**: `مكتمل (completed)` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
+- **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **Completion (%)**: `100%` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس | **Executed At**: `2026-11-30T10:35:00Z`
 - **Charter Reference**: `IDEA-01` — المرحلة 1 — جوهر الفكرة: ما هو CDC-CHAOS؟ (القدرات الثلاث)
 - **Inputs**: البند IDEA-01 (القدرات الثلاث: الاستشعار وتقييم التحول) + البند ART-01 (منع القيم المخمنة).
@@ -62,7 +62,7 @@
 ---
 
 ## ACT-03B (Stage 3) — تحديد خريطة استقلال الأدلة والمخرج الثلاثي (Dependency & Canonical Output Gate)
-- **Execution Status**: `مكتمل (completed)` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
+- **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **Completion (%)**: `100%` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس | **Executed At**: `2026-11-30T10:35:00Z`
 - **Charter Reference**: `ART-03` — المرحلة 2 — فلسفة الحتمية البنيوية الثلاثية واستقلال الأدلة
 - **Inputs**: البند IDEA-04 (المخرج الثلاثي) + البند ART-03 (استقلالية الأدلة والتمييز الثلاثي للغياب).
@@ -78,7 +78,7 @@
 ---
 
 ## ACT-03C (Stage 3) — ترجمة شروط الاقتران والزمن والحتمية إلى قواعد تشغيلية لا تقبل التأويل
-- **Execution Status**: `مكتمل (completed)` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
+- **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **Completion (%)**: `100%` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس | **Executed At**: `2026-11-30T10:35:00Z`
 - **Charter Reference**: `IDEA-03` — المرحلة 1 — نافذة الامتصاص الزمنية والتمييز عن تأخر النشر
 - **Inputs**: IDEA-02 + IDEA-03 + ART-03 + مخرج الاحتياطي المقيس من ACT-03E (ReserveObservation).
@@ -94,7 +94,7 @@
 ---
 
 ## ACT-03D (Stage 3) — تثبيت بروتوكول التقييم التاريخي وفصل القرارات عن النتائج (ADRs & Kill Gate)
-- **Execution Status**: `مكتمل (completed)` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
+- **Execution Status**: `مكتمل (completed)` | **Workflow Status**: `نجح (success)` | **Completion (%)**: `100%` | **Gate Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Executor**: GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس | **Executed At**: `2026-11-30T10:35:00Z`
 - **Charter Reference**: `ART-04` — المرحلة 2 — حوكمة القرار والنتائج وبوابات الإغلاق (ADRs & Kill Gates)
 - **Inputs**: البند ART-04 (فصل سجلات القرارات ADRs عن سجلات التشغيل Runs وبوابة التقييم أمام خط الأساس).
@@ -110,7 +110,7 @@
 ---
 
 ## ACT-04 (Stage 4) — بوابة فتح المرحلة الرابعة: مراجعة رف المحركات المؤجّلة وبدء التجارب الكبيرة في GitHub Actions
-- **Execution Status**: `غير متاح (unavailable)` | **Gate Status**: `unstarted` | **Realization**: `0% (none)` | **Epistemic**: `deferred`
+- **Execution Status**: `غير متاح (unavailable)` | **Workflow Status**: `لم يُشغّل بعد (not_run)` | **Completion (%)**: `غير معبأ (بانتظار نجاح Workflow)` | **Gate Status**: `unstarted` | **Realization**: `0% (none)` | **Epistemic**: `deferred`
 - **Executor**: GitHub Actions Runner (stage4-heavy-experiments.yml — التجارب والاختبارات الثقيلة) | **Executed At**: `غير متاح بعد — بانتظار قفل ACT-03A..E`
 - **Charter Reference**: `ART-04` — المرحلة 2 — حوكمة القرار والنتائج وبوابات الإغلاق (ADRs & Kill Gates)
 - **Inputs**: إغلاق ACT-03A حتى ACT-03E + نجاح tests/stage3_gates.test.mjs + STAGE4_ENGINE_BACKLOG.md.
