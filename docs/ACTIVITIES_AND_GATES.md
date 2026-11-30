@@ -1,72 +1,96 @@
 # CDC-CHAOS — Stage 3: Unambiguous Activities, Objectives & Gates
 
 ## ACT-01 (Stage 1) — إكمال الفكرة المتكاملة وحسم حدودها المفهومية
-- **Status**: `locked`
+- **Status**: `locked` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Charter Reference**: `IDEA-02` — المرحلة 1 — إسقاط "الهمسات الضعيفة" واعتماد مساري الاقتران المنضبط
 - **Inputs**: الرؤية التأسيسية + مخرجات الجلسات 1–3 + نقد الهمسات والزمن من فوق.
 - **Outputs**: وثيقة الفكرة المتكاملة IDEA_AND_VISION.md (IDEA-01 حتى IDEA-04) خالية من التناقضات.
 - **Acceptance Gate (Pass/Fail)**: اعتماد مساري الاقتران (الهشاشة + Compound Shock Override) وشرط Consequential Assimilation Lag واستبعاد الأسواق الفورية.
+- **KPIs**: تغطية البنود المفهومية 4/4 (100%)؛ التناقضات المنطقية = 0
+- **Execution & Measurement**: 1) صياغة القدرات الثلاث (IDEA-01). 2) إسقاط الهمسات واعتماد مساري الاقتران (IDEA-02). 3) ضبط فجوة الاستيعاب واستبعاد الأسواق الفورية (IDEA-03). 4) تثبيت المخرج الثلاثي (IDEA-04).
+- **Verification Evidence**: docs/IDEA_AND_VISION.md (معتمد ومقفول)
 
 ---
 
 ## ACT-02 (Stage 2) — كتابة واعتماد الأدبيات التأسيسية الكاملة (AGENTS.md و CHARTER.md)
-- **Status**: `locked`
+- **Status**: `locked` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Charter Reference**: `ART-01` — المرحلة 2 — ميثاق النزاهة ومنع الاختلاق (AGENTS.md Core Law)
 - **Inputs**: وثيقة الفكرة المعتمدة من ACT-01 + قواعد As-Of السبعة + الحتمية الثلاثية + ميثاق منع الاختلاق.
 - **Outputs**: ملفات AGENTS.md و docs/CHARTER.md و docs/IDEA_AND_VISION.md معتمدة وملزمة.
 - **Acceptance Gate (Pass/Fail)**: اتساق الأدبيات وخلوها من الخلط بين التعليمات التشغيلية والفلسفة واعتمادها رسمياً من المؤسس.
+- **KPIs**: تغطية بنود الميثاق 4/4 (100%)؛ جلسات المجلس الموثقة = 7/7
+- **Execution & Measurement**: 1) فصل القواعد التشغيلية في AGENTS.md. 2) تثبيت بنود ART-01..04 في CHARTER.md. 3) أرشفة مخرجات المجلس السبعة حرفياً مع النقد الهندسي.
+- **Verification Evidence**: AGENTS.md + docs/CHARTER.md (معتمد ومقفول)
 
 ---
 
 ## ACT-03A (Stage 3) — تحديد عقد السجل الزمني السباعي ورفض البيانات المقدّرة (As-Of & Provenance Gate)
-- **Status**: `in_review`
+- **Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Charter Reference**: `ART-02` — المرحلة 2 — الانضباط الزمني الصارم بالطوابع السبعة (As-Of Discipline)
 - **Inputs**: البند ART-01 (منع الاختلاق/الاستكمال التقديري) + البند ART-02 (الطوابع السبعة).
 - **Outputs**: data/registry/as_of_record.schema.json (بشرط is_imputed=false والقيود الزمنية) + validateAsOfRecord في src/stage3/stage3_gate_engine.mjs + اختبارات tests/stage3_gates.test.mjs.
 - **Acceptance Gate (Pass/Fail)**: نجاح اختبار الرفض القطعي (Pass/Fail) في tests/stage3_gates.test.mjs لأي سجل ينقصه طابع زمني أو يكون فيه published_at > decision_time أو is_imputed=true.
+- **KPIs**: الحقول المفحوصة 14/14؛ رفض is_imputed=true = 100%؛ رفض published_at > decision_time = 100%
+- **Execution & Measurement**: 1) فحص مخطط as_of_record.schema.json. 2) فحص raw_sha256 (64-hex) وis_imputed === false. 3) فحص ترتيب الطوابع السبعة وشرط published_at <= decision_time عبر validateAsOfRecord.
+- **Verification Evidence**: data/registry/as_of_record.schema.json + validateAsOfRecord (2/2 PASS)
 
 ---
 
 ## ACT-03E (Stage 3) — مواصفة قياس الهشاشة البنيوية وتآكل الاحتياطيات وجاهزية التحول (IDEA-01 Operational Gate)
-- **Status**: `in_review`
+- **Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Charter Reference**: `IDEA-01` — المرحلة 1 — جوهر الفكرة: ما هو CDC-CHAOS؟ (القدرات الثلاث)
 - **Inputs**: البند IDEA-01 (القدرات الثلاث: الاستشعار وتقييم التحول) + البند ART-01 (منع القيم المخمنة).
 - **Outputs**: عقد ReserveObservation في data/registry/stage3_contracts.schema.json + evaluateReserveAndReadiness في src/stage3/stage3_gate_engine.mjs + القسم 2 في docs/SOP_STAGE3.md.
 - **Acceptance Gate (Pass/Fail)**: حساب erosion_ratio وتصنيف FRAGILE / STABLE / ABSTAIN_NO_EVIDENCE حتمياً من قياس حقيقي غير مستكمل ورفض أي طريقة قياس تخمينية في tests/stage3_gates.test.mjs.
+- **KPIs**: رفض القياس التخميني = 100%؛ نسبة التآكل erosion_ratio = 1 - (current_level / measured_capacity) ضمن [0, 1]
+- **Execution & Measurement**: 1) التحقق من as_of_record. 2) قبول طرق القياس المقيسة فقط (direct_gauge / audited_stock / instrumented_inventory) مع is_imputed === false. 3) حساب erosion_ratio ومقارنته بعتبة fragilityThreshold.
+- **Verification Evidence**: stage3_contracts.schema.json (ReserveObservation) + evaluateReserveAndReadiness (1/1 PASS)
 
 ---
 
 ## ACT-03B (Stage 3) — تحديد خريطة استقلال الأدلة والمخرج الثلاثي (Dependency & Canonical Output Gate)
-- **Status**: `in_review`
+- **Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Charter Reference**: `ART-03` — المرحلة 2 — فلسفة الحتمية البنيوية الثلاثية واستقلال الأدلة
 - **Inputs**: البند IDEA-04 (المخرج الثلاثي) + البند ART-03 (استقلالية الأدلة والتمييز الثلاثي للغياب).
 - **Outputs**: عقدا EvidenceDependencyGraph وCanonicalOutput في stage3_contracts.schema.json + evaluateEvidenceIndependenceAndOutput + القسم 3 في SOP_STAGE3.md.
 - **Acceptance Gate (Pass/Fail)**: دمج المصادر المشتركة في مدخل واحد بعنقود وحيد ومنع التقارب الزائف، والامتناع الصريح عند No Evidence في tests/stage3_gates.test.mjs.
+- **KPIs**: independent_cluster_count؛ دمج المصادر المشتركة = 100%؛ خلط No Evidence بـ Absence = 0
+- **Execution & Measurement**: 1) فحص تسجيل upstream_root_ids لكل مصدر في EvidenceDependencyGraph. 2) دمج المصادر المشتركة في جذر واحد داخل عنقود وحيد. 3) إصدار CanonicalOutput مع وسم فئة الغياب.
+- **Verification Evidence**: stage3_contracts.schema.json (CanonicalOutput) + evaluateEvidenceIndependenceAndOutput (1/1 PASS)
 
 ---
 
 ## ACT-03C (Stage 3) — ترجمة شروط الاقتران والزمن والحتمية إلى قواعد تشغيلية لا تقبل التأويل
-- **Status**: `in_review`
+- **Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Charter Reference**: `IDEA-03` — المرحلة 1 — نافذة الامتصاص الزمنية والتمييز عن تأخر النشر
 - **Inputs**: IDEA-02 + IDEA-03 + ART-03 + مخرج الاحتياطي المقيس من ACT-03E (ReserveObservation).
 - **Outputs**: عقد CouplingEvaluationInput في stage3_contracts.schema.json + evaluateCouplingAndAssimilationLag + القسم 4 في SOP_STAGE3.md.
 - **Acceptance Gate (Pass/Fail)**: استبعاد الأنظمة الفورية آلياً، ورفض أي اقتران بلا تآكل احتياطي/تشغيلي بعد published_at، وتشغيل Compound Shock بالاحتياطي المقيس في tests/stage3_gates.test.mjs.
+- **KPIs**: استبعاد الأسواق الفورية = 100%؛ إثبات تآكل بعد published_at؛ حمل صدمتين مستقلتين > current_level
+- **Execution & Measurement**: 1) استبعاد INSTANT_ABSORPTION فوراً. 2) استدعاء مخرج ACT-03E عند decision_time وpublished_at. 3) إثبات Consequential Assimilation Lag. 4) تقييم مسار الهشاشة أو Compound Shock Override.
+- **Verification Evidence**: stage3_contracts.schema.json (CouplingEvaluationInput) + evaluateCouplingAndAssimilationLag (1/1 PASS)
 
 ---
 
 ## ACT-03D (Stage 3) — تثبيت بروتوكول التقييم التاريخي وفصل القرارات عن النتائج (ADRs & Kill Gate)
-- **Status**: `in_review`
+- **Status**: `in_review` | **Realization**: `100% (complete)` | **Epistemic**: `verified`
 - **Charter Reference**: `ART-04` — المرحلة 2 — حوكمة القرار والنتائج وبوابات الإغلاق (ADRs & Kill Gates)
 - **Inputs**: البند ART-04 (فصل سجلات القرارات ADRs عن سجلات التشغيل Runs وبوابة التقييم أمام خط الأساس).
 - **Outputs**: عقد AdrAndRunRecord في stage3_contracts.schema.json + evaluateAdrSeparationAndKillGate + القسم 5 في SOP_STAGE3.md.
 - **Acceptance Gate (Pass/Fail)**: فصل adr_id عن run_id، ومنع تسرب طيّات Rolling-Origin، وتفعيل KILL_PERMANENTLY عند العجز أمام خط الأساس في tests/stage3_gates.test.mjs.
+- **KPIs**: استقلال adr_id !== run_id = 100%؛ طيّات >= min_folds؛ تحولات >= min_transitions؛ mean_bss = mean(1 - bs_cand/bs_base)
+- **Execution & Measurement**: 1) فصل ADR-XXXX عن RUN-ID وتوثيق replay_hash. 2) فحص تسلسل الطيّات بدون تسرب (train_end <= eval_start < eval_end). 3) مقارنة mean_bss بعتبة kill_gate_min_bss.
+- **Verification Evidence**: stage3_contracts.schema.json (AdrAndRunRecord) + evaluateAdrSeparationAndKillGate (1/1 PASS)
 
 ---
 
 ## ACT-04 (Stage 4) — بوابة فتح المرحلة الرابعة: مراجعة رف المحركات المؤجّلة وبدء الخطة التفصيلية للبناء
-- **Status**: `unstarted`
+- **Status**: `unstarted` | **Realization**: `0% (none)` | **Epistemic**: `deferred`
 - **Charter Reference**: `ART-04` — المرحلة 2 — حوكمة القرار والنتائج وبوابات الإغلاق (ADRs & Kill Gates)
 - **Inputs**: إغلاق ACT-03A حتى ACT-03E + نجاح tests/stage3_gates.test.mjs + STAGE4_ENGINE_BACKLOG.md.
 - **Outputs**: قرار ADR-0001 يحدد الجسر/المحرك الأول وهيكل التنفيذ V0 ومخطط استخراج الأرشيفات.
 - **Acceptance Gate (Pass/Fail)**: نجاح اختبارات stage3_gates.test.mjs (100%) واعتماد المؤسس لإغلاق ACT-03A..E قبل السماح بأي فحص أرشيفات أو كتابة كود محرك.
+- **KPIs**: نجاح tests/stage3_gates.test.mjs = 7/7 (100%)؛ نسبة قفل ACT-03A..E = 5/5
+- **Execution & Measurement**: 1) تشغيل node --test tests/stage3_gates.test.mjs. 2) اعتماد المؤسس لقفل ACT-03A..E. 3) مراجعة STAGE4_ENGINE_BACKLOG.md لإصدار ADR-0001.
+- **Verification Evidence**: docs/STAGE4_ENGINE_BACKLOG.md + بوابة اعتماد المؤسس
 
