@@ -1,7 +1,6 @@
 # CDC-CHAOS
 
 **Repository:** https://github.com/uniqueteamyemen/CDC-CHAOS
-**Archived Reference (Do Not Mix):** `uniqueteamyemen/CHAOS` (`main-phase2` @ `1042c68e`)
 
 ## Founding Sequential Lifecycle
 1. **Stage 1 — Integrated Idea** (`docs/IDEA_AND_VISION.md`)
