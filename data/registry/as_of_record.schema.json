@@ -11,12 +11,20 @@
     "reference_period",
     "value",
     "unit",
+    "is_imputed",
     "time",
     "vintage_id",
     "source_uri",
     "raw_sha256",
     "ingest_run_id",
     "epistemic_status"
+  ],
+  "x-temporal-invariants": [
+    "event_time <= published_at",
+    "published_at <= first_seen_at",
+    "first_seen_at <= ingested_at",
+    "published_at <= decision_time",
+    "if revised_at != null then published_at <= revised_at and revised_at <= decision_time"
   ],
   "properties": {
     "record_id": {
@@ -49,6 +57,11 @@
       "type": "string",
       "minLength": 1
     },
+    "is_imputed": {
+      "type": "boolean",
+      "const": false,
+      "description": "ART-01 / ACT-03A hard gate: imputed values are disqualified as ground truth."
+    },
     "time": {
       "type": "object",
       "additionalProperties": false,
@@ -67,7 +80,8 @@
           "format": "date-time"
         },
         "reference_period": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
         "published_at": {
           "type": "string",
