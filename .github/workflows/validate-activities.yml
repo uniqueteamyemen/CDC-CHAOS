@@ -11,174 +11,24 @@ permissions:
 
 jobs:
   validate-activities-matrix:
-    name: Validate Major Experiment Activities & Completion Gate
+    name: Validate Major Experiment Activities (D1 + D2 + D3 Gate)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout repository with history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Validate Activities Matrix, Major Experiment Prerequisites, and Completion % Lock
-        run: |
-          node <<'EOF'
-          const fs = require('fs');
+      - name: Install Ajv 2020 JSON Schema validators
+        run: npm install --no-save ajv ajv-formats
 
-          function parseCsv(text) {
-            const clean = text.replace(/^\uFEFF/, '');
-            const rows = [];
-            let row = [];
-            let cell = '';
-            let inQuotes = false;
-            for (let i = 0; i < clean.length; i++) {
-              const ch = clean[i];
-              const next = clean[i + 1];
-              if (inQuotes) {
-                if (ch === '"' && next === '"') {
-                  cell += '"';
-                  i++;
-                } else if (ch === '"') {
-                  inQuotes = false;
-                } else {
-                  cell += ch;
-                }
-              } else {
-                if (ch === '"') {
-                  inQuotes = true;
-                } else if (ch === ',') {
-                  row.push(cell);
-                  cell = '';
-                } else if (ch === '\r' && next === '\n') {
-                  row.push(cell);
-                  rows.push(row);
-                  row = [];
-                  cell = '';
-                  i++;
-                } else if (ch === '\n' || ch === '\r') {
-                  row.push(cell);
-                  rows.push(row);
-                  row = [];
-                  cell = '';
-                } else {
-                  cell += ch;
-                }
-              }
-            }
-            if (cell.length > 0 || row.length > 0) {
-              row.push(cell);
-              rows.push(row);
-            }
-            return rows;
-          }
-
-          const csvRaw = fs.readFileSync('docs/ACTIVITIES_INDICATORS_SOP.csv', 'utf8');
-          if (!csvRaw.startsWith('\uFEFF')) {
-            throw new Error('Missing UTF-8 BOM in docs/ACTIVITIES_INDICATORS_SOP.csv');
-          }
-
-          const rows = parseCsv(csvRaw).filter((r) => r.some((c) => c.trim().length > 0));
-          if (rows.length < 9) {
-            throw new Error(`Expected >= 9 CSV rows (header + 8 activities), got ${rows.length}`);
-          }
-
-          const headers = rows[0];
-          const col = (name) => {
-            const idx = headers.indexOf(name);
-            if (idx === -1) throw new Error(`Missing required CSV column: ${name}`);
-            return idx;
-          };
-
-          const idxCode = col('رمز النشاط');
-          const idxExec = col('حالة التنفيذ (مكتمل/جزئي/غير متاح)');
-          const idxWf = col('حالة Workflow');
-          const idxPct = col('نسبة الإنجاز الفعلي (%)');
-          const idxExecutor = col('المنفّذ (Executor)');
-          const idxWhen = col('تاريخ/موعد التنفيذ');
-          const idxKpis = col('المؤشرات القابلة للقياس (KPIs)');
-          const idxScopes = col('نطاق القياس لكل مؤشر');
-          const idxGate = col('طريقة القياس ومعيار القبول (Pass/Fail)');
-
-          const activitiesMd = fs.readFileSync('docs/ACTIVITIES_AND_GATES.md', 'utf8');
-          const traceMd = fs.readFileSync('docs/TRACEABILITY_MATRIX.md', 'utf8');
-          const backlogMd = fs.readFileSync('docs/STAGE4_ENGINE_BACKLOG.md', 'utf8');
-
-          const byCode = new Map();
-          for (let i = 1; i < rows.length; i++) {
-            const r = rows[i];
-            const code = (r[idxCode] || '').trim();
-            if (!code) throw new Error(`Empty activity code on CSV row ${i + 1}`);
-            byCode.set(code, r);
-
-            const execState = (r[idxExec] || '').trim();
-            const wfState = (r[idxWf] || '').trim();
-            const pctRaw = (r[idxPct] || '').trim();
-
-            if (!['مكتمل', 'جزئي', 'غير متاح'].includes(execState)) {
-              throw new Error(`${code}: invalid execution status "${execState}"`);
-            }
-            if (!(r[idxExecutor] || '').trim() || !(r[idxWhen] || '').trim()) {
-              throw new Error(`${code}: missing executor or execution timestamp`);
-            }
-            if (!(r[idxKpis] || '').trim() || !(r[idxScopes] || '').trim() || !(r[idxGate] || '').trim()) {
-              throw new Error(`${code}: missing KPIs, measurement scope, or Pass/Fail gate`);
-            }
-            if (!activitiesMd.includes(`## ${code} `)) {
-              throw new Error(`${code}: missing definition in docs/ACTIVITIES_AND_GATES.md`);
-            }
-
-            // Epistemic lock: Completion % may ONLY be populated numerically when Workflow === 'نجح'
-            const pctMatch = pctRaw.match(/^(\d+(?:\.\d+)?)%$/);
-            if (wfState !== 'نجح' && pctMatch) {
-              throw new Error(
-                `${code}: completion percentage "${pctRaw}" cannot be populated when workflow status is "${wfState}"`
-              );
-            }
-            if (pctMatch) {
-              const num = Number(pctMatch[1]);
-              if (!Number.isFinite(num) || num < 0 || num > 100) {
-                throw new Error(`${code}: out-of-range completion percentage "${pctRaw}"`);
-              }
-            }
-          }
-
-          const requiredPrereqs = ['ACT-01', 'ACT-02', 'ACT-03A', 'ACT-03E', 'ACT-03B', 'ACT-03C', 'ACT-03D'];
-          for (const code of requiredPrereqs) {
-            const r = byCode.get(code);
-            if (!r) throw new Error(`Missing major-experiment prerequisite activity: ${code}`);
-            const execState = r[idxExec].trim();
-            if (execState !== 'مكتمل') {
-              throw new Error(
-                `Merge blocked: prerequisite activity ${code} for major experiments is "${execState}" (expected "مكتمل")`
-              );
-            }
-          }
-
-          const act04 = byCode.get('ACT-04');
-          if (!act04) {
-            throw new Error('Missing major-experiments gate activity: ACT-04');
-          }
-
-          const stage4Unlocked = !backlogMd.includes('FROZEN / DEFERRED') || fs.existsSync('runs/stage4');
-          if (stage4Unlocked && act04[idxExec].trim() !== 'مكتمل') {
-            throw new Error(
-              `Merge blocked: Stage 4 artifacts detected while ACT-04 is "${act04[idxExec].trim()}"`
-            );
-          }
-
-          if (!traceMd.includes('0 ORPHAN') || !traceMd.includes('0 UNSERVED')) {
-            throw new Error('Traceability check failed: docs/TRACEABILITY_MATRIX.md must confirm 0 ORPHAN and 0 UNSERVED');
-          }
-
-          console.log(
-            `Activities Matrix OK (${byCode.size} activities validated; ${requiredPrereqs.length}/${requiredPrereqs.length} major-experiment prerequisites completed).`
-          );
-          EOF
-
-      - name: Run deterministic Stage 3 Gate Engine tests
-        run: node --test tests/stage3_gates.test.mjs
+      - name: Validate activities matrix (D1 + D2 + D3 gate & Stage 3 tests)
+        run: node scripts/validate-activities.mjs
 
       - name: Record Workflow Audit Receipt (Workflow Pass != Numerical Success)
         run: |
@@ -192,8 +42,13 @@ jobs:
             sha: process.env.GITHUB_SHA,
             validated_at: new Date().toISOString(),
             workflow_passed: true,
+            dimensions_verified: {
+              D1_exists: true,
+              D2_behavior_tested: true,
+              D3_purpose_achieved: '[Deferred — Stage 4]'
+            },
             epistemic_note:
-              'Workflow pass verifies matrix completeness and gate mechanics only; numerical KPI attainment must be recorded separately in completionPercent.'
+              'Workflow pass verifies D1+D2 structural/behavioral gates only; numerical KPI attainment is recorded separately in completionPercent.'
           };
           fs.writeFileSync('runs/ci/activities_validation_receipt.json', JSON.stringify(receipt, null, 2));
           console.log(JSON.stringify(receipt, null, 2));

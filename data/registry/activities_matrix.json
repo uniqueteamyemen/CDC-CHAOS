@@ -1,0 +1,257 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-11-30T19:20:09.935Z",
+  "activities": [
+    {
+      "id": "ACT-01",
+      "stage": 1,
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "expected_artifacts": [
+        "docs/IDEA_AND_VISION.md"
+      ],
+      "linked_experiments": [
+        "validate-activities"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "المؤسس + مجلس التأسيس (الجلسات 1–3)",
+      "executed_at": "2026-11-29T13:25:00Z",
+      "kpi": "نسبة تغطية البنود المفهومية (IDEA-01..04): 4/4 بنود (100%)؛ عدد التناقضات المنطقية في الوثيقة: 0 تناقض (الحد الأقصى = 0)",
+      "scope": "4/4 بنود (100%)؛ 0 تناقض (الحد الأقصى = 0)"
+    },
+    {
+      "id": "ACT-02",
+      "stage": 2,
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "expected_artifacts": [
+        "AGENTS.md",
+        "docs/CHARTER.md"
+      ],
+      "linked_experiments": [
+        "validate-activities"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "المؤسس + مجلس التأسيس (الجلسات 1–7)",
+      "executed_at": "2026-11-30T09:06:00Z",
+      "kpi": "نسبة تغطية بنود الميثاق (ART-01..04): 4/4 بنود (100%)؛ توثيق جلسات المجلس الهندسي: 7/7 جلسات موثقة حرفياً",
+      "scope": "4/4 بنود (100%)؛ 7/7 جلسات موثقة حرفياً"
+    },
+    {
+      "id": "ACT-03A",
+      "stage": 3,
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "expected_artifacts": [
+        "data/registry/as_of_record.schema.json",
+        "data/registry/fixtures/as_of_accept_min.json",
+        "data/registry/fixtures/as_of_reject_imputed.json",
+        "data/registry/fixtures/as_of_reject_future.json",
+        "data/registry/fixtures/as_of_reject_missing_timestamp.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "as_of_accept_min.json",
+          "accept"
+        ],
+        [
+          "as_of_reject_imputed.json",
+          "reject"
+        ],
+        [
+          "as_of_reject_future.json",
+          "reject"
+        ],
+        [
+          "as_of_reject_missing_timestamp.json",
+          "reject"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "الحقول الإلزامية في as_of_record: 14/14 حقل إلزامي؛ نسبة رفض الاستكمال التقديري (is_imputed=true): 100% رفض قطعي؛ نسبة رفض التسرب الزمني (published_at > decision_time): 100% رفض قطعي",
+      "scope": "14/14 حقل إلزامي؛ 100% رفض قطعي؛ 100% رفض قطعي"
+    },
+    {
+      "id": "ACT-03E",
+      "stage": 3,
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "data/registry/fixtures/contracts_accept_min.json",
+        "data/registry/fixtures/contracts_reject_imputed_reserve.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "contracts_accept_min.json",
+          "accept"
+        ],
+        [
+          "contracts_reject_imputed_reserve.json",
+          "reject"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "رفض طرق القياس التخمينية (Non-Measured): 100% رفض غير المقيس؛ نسبة تآكل الاحتياطي (erosion_ratio): ضمن [0.00, 1.00] مقابل fragilityThreshold",
+      "scope": "100% رفض غير المقيس؛ ضمن [0.00, 1.00] مقابل fragilityThreshold"
+    },
+    {
+      "id": "ACT-03B",
+      "stage": 3,
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "data/registry/fixtures/contracts_accept_min.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "contracts_accept_min.json",
+          "accept"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "عناقيد الأدلة المستقلة (independent_cluster_count): >= 2 عناقيد مستقلة للاعتماد؛ دمج المصادر ذات الجذر المشترك: 100% دمج في عنقود وحيد؛ حالات خلط No Evidence بـ Absence: 0 حالات خلط مسموحة",
+      "scope": ">= 2 عناقيد مستقلة للاعتماد؛ 100% دمج في عنقود وحيد؛ 0 حالات خلط مسموحة"
+    },
+    {
+      "id": "ACT-03C",
+      "stage": 3,
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "data/registry/fixtures/contracts_reject_imputed_reserve.json",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [
+        [
+          "contracts_reject_imputed_reserve.json",
+          "reject"
+        ]
+      ],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "استبعاد الأنظمة فورية الامتصاص (INSTANT_ABSORPTION): 100% استبعاد تلقائي؛ فجوة الاستيعاب بعد published_at: lag > 0 مع تآكل تشغيلي موثق؛ شرط الصدمة المركبة (Compound Shock): مجموع الحملين > current_level",
+      "scope": "100% استبعاد تلقائي؛ lag > 0 مع تآكل تشغيلي موثق؛ مجموع الحملين > current_level"
+    },
+    {
+      "id": "ACT-03D",
+      "stage": 3,
+      "status": "مكتمل",
+      "workflow_status": "success",
+      "completion_percent": 100,
+      "expected_artifacts": [
+        "data/registry/stage3_contracts.schema.json",
+        "docs/SOP_STAGE3.md",
+        "src/stage3/stage3_gate_engine.mjs",
+        "tests/stage3_gates.test.mjs"
+      ],
+      "linked_experiments": [
+        "stage3-gates-ci",
+        "validate-activities"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": true,
+        "D2_behavior_tested": true,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions CI (stage3-gates-ci.yml) + مراجعة المؤسس",
+      "executed_at": "2026-11-30T10:35:00Z",
+      "kpi": "استقلال سجل القرار عن التشغيل (adr_id !== run_id): 100% فصل تام؛ طيّات التقييم التاريخي (Rolling-Origin): >= min_folds مع train_end <= eval_start؛ التفوق على خط الأساس (mean_bss): > kill_gate_min_bss (وإلا إغلاق نهائي)",
+      "scope": "100% فصل تام؛ >= min_folds مع train_end <= eval_start؛ > kill_gate_min_bss (وإلا إغلاق نهائي)"
+    },
+    {
+      "id": "ACT-04",
+      "stage": 4,
+      "status": "غير متاح",
+      "workflow_status": "not_run",
+      "completion_percent": null,
+      "expected_artifacts": [
+        "docs/STAGE4_ENGINE_BACKLOG.md",
+        ".github/workflows/stage4-heavy-experiments.yml"
+      ],
+      "linked_experiments": [
+        "stage4-heavy-experiments"
+      ],
+      "linked_fixtures": [],
+      "completion_evidence": {
+        "D1_exists": false,
+        "D2_behavior_tested": false,
+        "D3_purpose_achieved": "[Deferred — Stage 4]"
+      },
+      "executed_by": "GitHub Actions Runner (stage4-heavy-experiments.yml — التجارب والاختبارات الثقيلة)",
+      "executed_at": "غير متاح بعد — بانتظار قفل ACT-03A..E",
+      "kpi": "نجاح حزمة اختبارات المرحلة 3 في GitHub Actions: 7/7 اختبارات (100%)؛ قفل أنشطة المرحلة 3 (ACT-03A..E): 5/5 أنشطة مقفولة من المؤسس",
+      "scope": "7/7 اختبارات (100%)؛ 5/5 أنشطة مقفولة من المؤسس"
+    }
+  ],
+  "gates": {
+    "stage3_closed": false,
+    "stage4_open": false,
+    "reason_stage4_closed": "ACT-04 يفتح فقط بعد موافقة المؤسس على إغلاق المرحلة الثالثة (ACT-03A..E)"
+  }
+}
