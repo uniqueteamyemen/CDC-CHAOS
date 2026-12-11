@@ -1,7 +1,9 @@
 # CDC-CHAOS
 
 **Repository:** https://github.com/uniqueteamyemen/CDC-CHAOS
-
+Cross-Domain Council
+Four-seat, web-assisted advisory council
+محاولة لللبدء من حيث انتهى الاخرون والبناء فوق ما وصلوا اليه 
 ## Founding Sequential Lifecycle
 1. **Stage 1 — Integrated Idea** (`docs/IDEA_AND_VISION.md`)
 2. **Stage 2 — Foundational Literature & Integrity Charter** (`AGENTS.md`, `docs/CHARTER.md`)
